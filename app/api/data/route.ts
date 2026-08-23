@@ -1,5 +1,4 @@
 import { neon } from '@neondatabase/serverless';
-import { isAuthorized, unauthorized } from '../../../lib/auth';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -39,8 +38,7 @@ async function init() {
   return sql;
 }
 
-export async function GET(request: Request) {
-  if (!isAuthorized(request)) return unauthorized();
+export async function GET() {
   try {
     const sql = await init();
     const [clients, sales, payments] = await Promise.all([
@@ -56,7 +54,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!isAuthorized(request)) return unauthorized();
   try {
     const sql = await init();
     const body = await request.json() as Record<string, string>;
